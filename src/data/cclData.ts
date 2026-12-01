@@ -207,19 +207,6 @@ export const STATE_TEAMS: StateTeam[] = [
 
 export const TRIAL_VENUES: TrialVenue[] = [
   {
-    id: 'venue-delhi',
-    state: 'Delhi NCR',
-    city: 'Noida/Ghaziabad',
-    venueName: 'Stumps & Stories Cricket Ground',
-    address: 'Petrol/Cng pump, Near Chhawla, Somesh Vihar, Chhawla, Delhi, 110071',
-    upcomingDate: 'November 29, 2026',
-    reportingTime: '',
-    status: 'Open',
-    leatherSlotsAvailable: 0,
-    tennisSlotsAvailable: 0,
-    chiefSelector: ''
-  },
-  {
     id: 'venue-uttarakhand',
     state: 'Uttarakhand',
     city: 'Dehradun/Haridwar',
