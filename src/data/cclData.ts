@@ -244,6 +244,19 @@ export const TRIAL_VENUES: TrialVenue[] = [
     leatherSlotsAvailable: 0,
     tennisSlotsAvailable: 0,
     chiefSelector: ''
+  },
+  {
+    id: 'venue-up',
+    state: 'Uttar Pradesh',
+    city: 'Lucknow',
+    venueName: 'Garg cricket Academy',
+    address: 'Hardhaurpur, Lucknow',
+    upcomingDate: 'January 10, 2027',
+    reportingTime: '',
+    status: 'Open',
+    leatherSlotsAvailable: 0,
+    tennisSlotsAvailable: 0,
+    chiefSelector: ''
   }
 ];
 
