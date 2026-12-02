@@ -250,7 +250,7 @@ export const TRIAL_VENUES: TrialVenue[] = [
     state: 'Uttar Pradesh',
     city: 'Lucknow',
     venueName: 'Garg cricket Academy',
-    address: 'Hardhaurpur, Lucknow',
+    address: 'Hardhaurpur, Lucknow, Uttar Pradesh - 226202',
     upcomingDate: 'January 10, 2027',
     reportingTime: '',
     status: 'Open',
