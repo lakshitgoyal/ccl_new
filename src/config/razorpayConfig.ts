@@ -20,7 +20,7 @@ export interface RazorpayCredentialSet {
 // ============================================================================
 export const RAZORPAY_PRODUCTION_CONFIG: RazorpayCredentialSet = {
   keyId: 'rzp_live_Rjr4iKbNEyNeiv', 
-  keySecret: '01u4qsoauqc6D1aEiklOf4M6', 
+  keySecret: 'pHGokpfT7hk1HCgiFq8sJjNl', 
   description: 'Production / Live Mode (Real Transactions)'
 };
 
