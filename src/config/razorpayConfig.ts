@@ -1,48 +1,30 @@
 /**
- * Razorpay Official Gateway Configuration
+ * Razorpay Official Gateway Configuration (Client-Side Public Key ID Only)
  * Champion Cricket League (CCL) - Powered by Khel Bharat
  *
  * NOTE:
- * - In standard client-side Razorpay Standard Checkout (checkout.js), only the Key ID (rzp_live_... or rzp_test_...)
- *   is used in the browser to initialize the checkout popup.
- * - The Key Secret is stored securely for server-side order generation and webhook verification.
- * - To switch between Production and Testing, simply toggle the ACTIVE_ENVIRONMENT constant below.
+ * - Only the public Key ID (rzp_live_... or rzp_test_...) is exposed to the browser.
+ * - The Key Secret is kept strictly on the server (api/index.ts) for Razorpay Orders API
+ *   creation (/api/create-order) and HMAC-SHA256 signature verification (/api/verify-payment).
  */
 
 export interface RazorpayCredentialSet {
   keyId: string;
-  keySecret: string;
   description: string;
 }
 
-// ============================================================================
-// 1. PRODUCTION CREDENTIALS (Live Account)
-// ============================================================================
 export const RAZORPAY_PRODUCTION_CONFIG: RazorpayCredentialSet = {
-  keyId: 'rzp_live_Rjr4iKbNEyNeiv', 
-  keySecret: 'GivNsJvgM1WbWLRvPRPY01TO', 
+  keyId: 'rzp_live_Rjr4iKbNEyNeiv',
   description: 'Production / Live Mode (Real Transactions)'
 };
 
-// ============================================================================
-// 2. TESTING CREDENTIALS (Test Account / Sandbox)
-// ============================================================================
 export const RAZORPAY_TEST_CONFIG: RazorpayCredentialSet = {
-  keyId: 'rzp_test_FvWVeiMWly74xf', 
-  keySecret: 'dIlnytsaZhi575INukrM5MNo',
+  keyId: 'rzp_test_FvWVeiMWly74xf',
   description: 'Testing / Sandbox Mode (Simulated Transactions)'
 };
 
-// ============================================================================
-// ACTIVE ENVIRONMENT SELECTOR
-// Toggle between 'production' and 'testing' here:
-// ============================================================================
 export const ACTIVE_RAZORPAY_ENVIRONMENT: 'production' | 'testing' = 'production';
-// export const ACTIVE_RAZORPAY_ENVIRONMENT: 'production' | 'testing' = 'testing';
 
-/**
- * Returns the currently active credential configuration
- */
 export const getActiveRazorpayConfig = (): RazorpayCredentialSet => {
   return ACTIVE_RAZORPAY_ENVIRONMENT === 'production'
     ? RAZORPAY_PRODUCTION_CONFIG

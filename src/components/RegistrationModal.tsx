@@ -350,6 +350,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
     const success = await launchRazorpayCheckout({
       keyId: keyToUse,
+      registrationNumber: activeTempId,
       name: activeForm.name.trim(),
       email: activeForm.email.trim(),
       phone: activeForm.phone.trim(),

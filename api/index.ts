@@ -201,33 +201,209 @@ app.post('/api/send-email', async (req, res) => {
   }
 });
 
+// ============================================================================
+// Razorpay Server-Side API Configuration (Orders API + Signature Verification)
+// ============================================================================
+const SERVER_FEE_STRUCTURE = {
+  Leather: {
+    Batsman: 1199,
+    Bowler: 1199,
+    'All Rounder': 1499,
+    Wicketkeeper: 1499,
+  },
+  Tennis: {
+    Batsman: 799,
+    Bowler: 799,
+    'All Rounder': 1199,
+    Wicketkeeper: 1199,
+  },
+} as const;
+
+function calculateServerFeeInr(ballType?: string, speciality?: string): number {
+  const normBall = ballType === 'Tennis' ? 'Tennis' : 'Leather';
+  const table = SERVER_FEE_STRUCTURE[normBall];
+  if (speciality === 'Bowler') return table.Bowler;
+  if (speciality === 'All Rounder') return table['All Rounder'];
+  if (speciality === 'Wicketkeeper') return table.Wicketkeeper;
+  return table.Batsman;
+}
+
+function getRazorpayConfig() {
+  const keyId = (process.env.RAZORPAY_KEY_ID || 'rzp_live_Rjr4iKbNEyNeiv').trim();
+  const keySecret = (process.env.RAZORPAY_KEY_SECRET || 'GivNsJvgM1WbWLRvPRPY01TO').trim();
+  const authHeader = `Basic ${Buffer.from(`${keyId}:${keySecret}`).toString('base64')}`;
+  return { keyId, keySecret, authHeader };
+}
+
 /**
- * Razorpay Payment Verification endpoint
+ * Razorpay API Health Check (verifies server-side credentials against Razorpay Orders API)
+ */
+app.get('/api/razorpay-status', async (_req, res) => {
+  try {
+    const { keyId, authHeader } = getRazorpayConfig();
+    const rzpRes = await fetch('https://api.razorpay.com/v1/orders?count=1', {
+      method: 'GET',
+      headers: {
+        Authorization: authHeader,
+      },
+    });
+    const rzpData: any = await rzpRes.json().catch(() => ({}));
+    if (!rzpRes.ok) {
+      return res.status(rzpRes.status || 502).json({
+        status: 'error',
+        mode: keyId.startsWith('rzp_live_') ? 'live' : 'test',
+        keyId,
+        apiReachable: false,
+        error: rzpData?.error?.description || 'Failed to authenticate with Razorpay API',
+      });
+    }
+    return res.json({
+      status: 'connected',
+      mode: keyId.startsWith('rzp_live_') ? 'live' : 'test',
+      keyId,
+      apiReachable: true,
+      ordersEndpoint: 'https://api.razorpay.com/v1/orders',
+    });
+  } catch (err: any) {
+    return res.status(500).json({
+      status: 'error',
+      apiReachable: false,
+      error: err?.message || 'Unable to reach Razorpay API',
+    });
+  }
+});
+
+/**
+ * Razorpay Server-Side Orders API: POST /api/create-order
+ * Creates an official Razorpay order via https://api.razorpay.com/v1/orders with payment_capture=1
+ */
+const handleCreateRazorpayOrder = async (req: express.Request, res: express.Response) => {
+  try {
+    const {
+      ballType = 'Leather',
+      speciality = 'Batsman',
+      registrationNumber,
+      name,
+      email,
+      phone,
+      city,
+      state,
+    } = req.body || {};
+
+    const { keyId, authHeader } = getRazorpayConfig();
+    const feeInr = calculateServerFeeInr(ballType, speciality);
+    const amountPaise = feeInr * 100;
+
+    // Razorpay requires receipt length <= 40 characters
+    const rawReceipt = registrationNumber
+      ? String(registrationNumber).trim()
+      : `ccl_${Date.now()}`;
+    const receipt = rawReceipt.slice(0, 40);
+
+    const notes: Record<string, string> = {
+      registrationNumber: String(registrationNumber || receipt).slice(0, 250),
+      candidateName: String(name || '').slice(0, 250),
+      candidateEmail: String(email || '').slice(0, 250),
+      candidatePhone: String(phone || '').slice(0, 250),
+      ballType: String(ballType || 'Leather').slice(0, 50),
+      speciality: String(speciality || 'Batsman').slice(0, 50),
+      trialLocation: `${city || ''}${city && state ? ', ' : ''}${state || ''}`.slice(0, 250),
+    };
+
+    const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: authHeader,
+      },
+      body: JSON.stringify({
+        amount: amountPaise,
+        currency: 'INR',
+        receipt,
+        payment_capture: 1,
+        notes,
+      }),
+    });
+
+    const rzpOrder: any = await rzpRes.json().catch(() => ({}));
+
+    if (!rzpRes.ok || !rzpOrder?.id) {
+      console.error('[RAZORPAY CREATE ORDER ERROR]', rzpRes.status, rzpOrder);
+      return res.status(rzpRes.status || 502).json({
+        success: false,
+        error: rzpOrder?.error?.description || 'Failed to create Razorpay order on server',
+        code: rzpOrder?.error?.code,
+      });
+    }
+
+    console.log(`[RAZORPAY ORDER CREATED] OrderId: ${rzpOrder.id} | Receipt: ${receipt} | Amount: ₹${feeInr}`);
+
+    return res.json({
+      success: true,
+      keyId,
+      orderId: rzpOrder.id,
+      amount: rzpOrder.amount,
+      currency: rzpOrder.currency || 'INR',
+      receipt: rzpOrder.receipt || receipt,
+    });
+  } catch (err: any) {
+    console.error('[RAZORPAY CREATE ORDER EXCEPTION]', err);
+    return res.status(500).json({
+      success: false,
+      error: err?.message || 'Unexpected error creating Razorpay order',
+    });
+  }
+};
+
+app.post('/api/create-order', handleCreateRazorpayOrder);
+app.post('/api/razorpay/create-order', handleCreateRazorpayOrder);
+
+/**
+ * Razorpay Server-Side Payment Signature Verification endpoint (HMAC-SHA256)
  */
 app.post('/api/verify-payment', (req, res) => {
   try {
-    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, secret } = req.body;
-    const keySecret = secret || process.env.RAZORPAY_KEY_SECRET || '01u4qsoauqc6D1aEiklOf4M6';
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
+    const { keySecret } = getRazorpayConfig();
 
     if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-      return res.status(400).json({ success: false, message: 'Missing payment signature verification parameters' });
+      return res.status(400).json({
+        success: false,
+        verified: false,
+        message: 'Missing payment signature verification parameters (razorpay_order_id, razorpay_payment_id, razorpay_signature)',
+      });
     }
 
-    const body = `${razorpay_order_id}|${razorpay_payment_id}`;
+    const payload = `${razorpay_order_id}|${razorpay_payment_id}`;
     const expectedSignature = crypto
       .createHmac('sha256', keySecret)
-      .update(body.toString())
+      .update(payload)
       .digest('hex');
 
-    const isAuthentic = expectedSignature === razorpay_signature;
+    const expectedBuf = Buffer.from(expectedSignature, 'utf8');
+    const providedBuf = Buffer.from(String(razorpay_signature), 'utf8');
+    const isAuthentic =
+      expectedBuf.length === providedBuf.length &&
+      crypto.timingSafeEqual(expectedBuf, providedBuf);
 
     if (isAuthentic) {
-      return res.json({ success: true, verified: true });
+      console.log(`[RAZORPAY VERIFIED] OrderId: ${razorpay_order_id} | PaymentId: ${razorpay_payment_id}`);
+      return res.json({
+        success: true,
+        verified: true,
+        orderId: razorpay_order_id,
+        paymentId: razorpay_payment_id,
+      });
     } else {
-      return res.status(400).json({ success: false, verified: false, message: 'Signature mismatch' });
+      console.warn(`[RAZORPAY SIGNATURE MISMATCH] OrderId: ${razorpay_order_id} | PaymentId: ${razorpay_payment_id}`);
+      return res.status(400).json({
+        success: false,
+        verified: false,
+        message: 'Payment signature mismatch',
+      });
     }
   } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message });
+    return res.status(500).json({ success: false, verified: false, error: err.message });
   }
 });
 
