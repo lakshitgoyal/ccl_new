@@ -230,7 +230,7 @@ function calculateServerFeeInr(ballType?: string, speciality?: string): number {
 
 function getRazorpayConfig() {
   const keyId = (process.env.RAZORPAY_KEY_ID || 'rzp_live_Rjr4iKbNEyNeiv').trim();
-  const keySecret = (process.env.RAZORPAY_KEY_SECRET || 'GivNsJvgM1WbWLRvPRPY01TO').trim();
+  const keySecret = (process.env.RAZORPAY_KEY_SECRET || 'aAYSykl89DP78BSZjZb20DPV').trim();
   const authHeader = `Basic ${Buffer.from(`${keyId}:${keySecret}`).toString('base64')}`;
   return { keyId, keySecret, authHeader };
 }
