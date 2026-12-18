@@ -147,8 +147,8 @@ export const PaymentSuccessModal: React.FC<PaymentSuccessModalProps> = ({
                 <span className="font-bold text-slate-800">{record.speciality}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Trial Location</span>
-                <span className="font-bold text-slate-800">{record.trialLocation || `${record.city}, ${record.state}`}</span>
+                <span className="text-[10px] uppercase font-bold text-slate-400 block">Trial State</span>
+                <span className="font-bold text-slate-800">{record.trialLocation || record.state}</span>
               </div>
               <div>
                 <span className="text-[10px] uppercase font-bold text-slate-400 block">Reporting Slot</span>

@@ -85,7 +85,6 @@ export default function App() {
   const [registerModalOpen, setRegisterModalOpen] = useState(false);
   const [selectedBallType, setSelectedBallType] = useState<BallType>('Leather');
   const [selectedStateForReg, setSelectedStateForReg] = useState('');
-  const [selectedCityForReg, setSelectedCityForReg] = useState('');
   
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [galleryModalOpen, setGalleryModalOpen] = useState(false);
@@ -113,8 +112,7 @@ export default function App() {
           age: decoded.a,
           speciality: decoded.sp,
           ballType: decoded.bt === 'Tennis' ? 'Tennis' : 'Leather',
-          state: decoded.st,
-          city: decoded.ct
+          state: decoded.st
         });
         setRegisterModalOpen(true);
         window.history.replaceState({}, '', window.location.pathname + window.location.hash);
@@ -133,8 +131,7 @@ export default function App() {
                 age: r.age,
                 speciality: r.speciality,
                 ballType: r.ballType === 'Tennis' ? 'Tennis' : 'Leather',
-                state: r.state,
-                city: r.city
+                state: r.state
               });
               setRegisterModalOpen(true);
             }
@@ -200,11 +197,10 @@ export default function App() {
     }
   };
 
-  const handleOpenRegister = (ballType: BallType = 'Leather', state = '', city = '') => {
+  const handleOpenRegister = (ballType: BallType = 'Leather', state = '') => {
     setResumeRegistration(null);
     setSelectedBallType(ballType);
     setSelectedStateForReg(state);
-    setSelectedCityForReg(city);
     setRegisterModalOpen(true);
   };
 
@@ -253,7 +249,7 @@ export default function App() {
               onRegister={handleOpenRegister}
             />
 
-            {/* Upcoming Trials Section (CONCEPT: SELECT YOUR STATE -> SELECT PREFERRED CITY -> NEAREST AVAILABLE TRIAL) */}
+            {/* Upcoming Trials Section (CONCEPT: SELECT YOUR STATE -> STATE TRIAL REGISTRATION) */}
             <UpcomingTrialsFinder onRegister={handleOpenRegister} />
 
             {/* Homepage Streamlined Upcoming Trials Spotlight */}
@@ -295,7 +291,7 @@ export default function App() {
                       <div className="space-y-3 pt-1">
                         <div>
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                            Ground
+                            Ground • {venue.city}, {venue.state}
                           </span>
                           <h3 className="font-black text-base text-slate-900 group-hover:text-[#1B3E8E] transition-colors leading-snug">
                             {venue.venueName}
@@ -315,7 +311,7 @@ export default function App() {
 
                       <div className="pt-4 mt-4 border-t border-slate-100 flex flex-col gap-2">
                         <button
-                          onClick={() => handleOpenRegister('Leather', venue.state, venue.city)}
+                          onClick={() => handleOpenRegister('Leather', venue.state)}
                           className="w-full py-2.5 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs font-black rounded-xl transition-all text-center cursor-pointer shadow-md hover:shadow-lg flex items-center justify-center gap-1.5"
                         >
                           <span>Book Trial Slot</span>
@@ -714,7 +710,6 @@ export default function App() {
         isOpen={registerModalOpen}
         initialBallType={selectedBallType}
         initialState={selectedStateForReg}
-        initialCity={selectedCityForReg}
         resumeRegistration={resumeRegistration}
         onClose={() => {
           setRegisterModalOpen(false);

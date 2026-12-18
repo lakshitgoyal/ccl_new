@@ -210,7 +210,6 @@ export const CompanyDashboardModal: React.FC<CompanyDashboardModalProps> = ({
       l.name?.toLowerCase().includes(searchTerm.toLowerCase()) || 
       l.tempId?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       l.phone?.includes(searchTerm) ||
-      l.city?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       l.state?.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesBall = ballFilter === 'ALL' || l.ballType === ballFilter;
     return matchesSearch && matchesBall;
@@ -333,7 +332,7 @@ export const CompanyDashboardModal: React.FC<CompanyDashboardModalProps> = ({
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search candidate / city..."
+                placeholder="Search candidate / state..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1B3E8E] bg-white text-slate-900"
@@ -429,7 +428,7 @@ export const CompanyDashboardModal: React.FC<CompanyDashboardModalProps> = ({
                           <th className="py-3 px-3.5">Candidate Details</th>
                           <th className="py-3 px-3.5">Contact (WhatsApp / Mail)</th>
                           <th className="py-3 px-3.5">Category &amp; Specialty</th>
-                          <th className="py-3 px-3.5">Trial Venue / Hub</th>
+                          <th className="py-3 px-3.5">Trial State</th>
                           <th className="py-3 px-3.5">Fee &amp; Payment ID</th>
                           <th className="py-3 px-3.5 text-center">Status</th>
                         </tr>
@@ -562,7 +561,7 @@ export const CompanyDashboardModal: React.FC<CompanyDashboardModalProps> = ({
                           <th className="py-3 px-3.5">Candidate Details</th>
                           <th className="py-3 px-3.5">Contact (WhatsApp / Mail)</th>
                           <th className="py-3 px-3.5">Trial Category</th>
-                          <th className="py-3 px-3.5">Preferred Hub</th>
+                          <th className="py-3 px-3.5">Trial State</th>
                           <th className="py-3 px-3.5">Fee (Pending)</th>
                           <th className="py-3 px-3.5 text-center">Action / Follow-up</th>
                         </tr>
@@ -617,10 +616,7 @@ export const CompanyDashboardModal: React.FC<CompanyDashboardModalProps> = ({
                             {/* Location */}
                             <td className="py-3 px-3.5">
                               <span className="font-bold text-slate-900 block">
-                                {item.city}, {item.state}
-                              </span>
-                              <span className="text-[10px] text-slate-500">
-                                Recommended Hub
+                                {item.state}
                               </span>
                             </td>
 

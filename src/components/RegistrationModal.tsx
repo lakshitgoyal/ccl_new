@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { BallType, PlayerSpeciality, RegistrationFormData, RegistrationRecord } from '../types';
-import { CCL_TRIAL_STATES, getCitiesForState, calculateRegistrationFee } from '../data/cclData';
+import { CCL_TRIAL_STATES, calculateRegistrationFee } from '../data/cclData';
 import { 
   sendCandidateDetailsToCompany, 
   sendRegistrationPendingEmail,
@@ -38,14 +38,12 @@ export interface ResumeRegistrationData {
   speciality: PlayerSpeciality | string;
   ballType: BallType;
   state: string;
-  city: string;
 }
 
 interface RegistrationModalProps {
   isOpen: boolean;
   initialBallType?: BallType;
   initialState?: string;
-  initialCity?: string;
   resumeRegistration?: ResumeRegistrationData | null;
   onClose: () => void;
   onSuccess?: (record: RegistrationRecord) => void;
@@ -66,7 +64,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   isOpen,
   initialBallType = 'Leather',
   initialState = '',
-  initialCity = '',
   resumeRegistration = null,
   onClose,
   onSuccess
@@ -85,7 +82,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     speciality: '',
     ballType: selectedBall,
     state: '',
-    city: '',
     referralCode: '',
     agreedToTerms: false
   });
@@ -131,8 +127,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           ? resumeRegistration.speciality
           : 'Batsman';
       const resumeState = resumeRegistration.state || CCL_TRIAL_STATES[0];
-      const resumeCities = getCitiesForState(resumeState);
-      const resumeCity = resumeRegistration.city || resumeCities[0] || '';
 
       const hydratedForm: RegistrationFormData = {
         name: resumeRegistration.name,
@@ -142,7 +136,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         speciality: validSpec,
         ballType: normalizedBall,
         state: resumeState,
-        city: resumeCity,
         referralCode: '',
         agreedToTerms: true
       };
@@ -169,13 +162,12 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     setCheckoutError(null);
     setBallType(normalizedInitialBall);
     setFormData(createEmptyFormData(normalizedInitialBall));
-  }, [isOpen, initialBallType, initialState, initialCity, resumeRegistration]);
+  }, [isOpen, initialBallType, initialState, resumeRegistration]);
 
   const handleStateChange = (selectedState: string) => {
     setFormData((prev) => ({
       ...prev,
-      state: selectedState,
-      city: ''
+      state: selectedState
     }));
   };
 
@@ -202,7 +194,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           speciality: snapshot.speciality || 'Batsman',
           ballType: chosenBall,
           state: snapshot.state,
-          city: snapshot.city,
           feeAmount
         })
       });
@@ -235,7 +226,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     const activeBall = overrideBall || ballType;
     const regNumber = overrideRegId || tempRegId || getNextLocalSequentialRegId();
     const reportingTime = '08:00 AM IST';
-    const trialLocation = `${activeForm.city}, ${activeForm.state}`;
+    const trialLocation = activeForm.state;
     const feeAmount = calculateRegistrationFee(activeBall, activeForm.speciality || 'Batsman');
 
     const record: RegistrationRecord = {
@@ -267,8 +258,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         email: activeForm.email.trim(),
         speciality: activeForm.speciality || 'Batsman',
         ballType: activeBall,
-        state: activeForm.state,
-        city: activeForm.city
+        state: activeForm.state
       })
     }).catch(() => {});
 
@@ -289,7 +279,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       registrationNumber: regNumber,
       ballType: activeBall,
       speciality: activeForm.speciality || 'Batsman',
-      city: activeForm.city,
       state: activeForm.state,
       paymentId: record.paymentId,
       orderId: record.orderId,
@@ -356,7 +345,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       phone: activeForm.phone.trim(),
       ballType: activeBall,
       speciality: activeForm.speciality || 'Batsman',
-      city: activeForm.city,
       state: activeForm.state,
       onSuccess: (paymentId, orderId) => {
         handlePaymentSuccessful(paymentId, orderId, activeTempId, activeForm, activeBall);
@@ -375,7 +363,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             speciality: activeForm.speciality || 'Batsman',
             ballType: activeBall,
             state: activeForm.state,
-            city: activeForm.city,
             tempId: activeTempId,
             feeAmount
           });
@@ -388,7 +375,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             speciality: activeForm.speciality || 'Batsman',
             ballType: activeBall,
             state: activeForm.state,
-            city: activeForm.city,
             tempId: activeTempId,
             feeAmount
           });
@@ -416,7 +402,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const handleProceedToPay = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name.trim() || !formData.age || !formData.phone.trim() || !formData.email.trim() || !formData.speciality || !formData.state || !formData.city) {
+    if (!formData.name.trim() || !formData.age || !formData.phone.trim() || !formData.email.trim() || !formData.speciality || !formData.state) {
       alert('Please fill out all mandatory fields.');
       return;
     }
@@ -664,53 +650,24 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   </select>
                 </div>
 
-                {/* State & City */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                      Trial State *
-                    </label>
-                    <select
-                      required
-                      value={formData.state}
-                      onChange={(e) => handleStateChange(e.target.value)}
-                      className={`w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3E8E] bg-white font-medium ${
-                        formData.state ? 'text-slate-900' : 'text-slate-500'
-                      }`}
-                    >
-                      <option value="" disabled>-- Select Trial State --</option>
-                      {CCL_TRIAL_STATES.map((st) => (
-                        <option key={st} value={st}>{st}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                      Preferred Trial Hub / City *
-                    </label>
-                    <select
-                      required
-                      disabled={!formData.state}
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className={`w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3E8E] bg-white font-medium disabled:bg-slate-100 disabled:cursor-not-allowed ${
-                        formData.city ? 'text-slate-900' : 'text-slate-500'
-                      }`}
-                    >
-                      <option value="" disabled>
-                        {formData.state ? '-- Select Trial Hub / City --' : '-- Select Trial State First --'}
-                      </option>
-                      {getCitiesForState(formData.state).map((ct) => (
-                        <option key={ct} value={ct}>{ct}</option>
-                      ))}
-                    </select>
-                    {formData.state && (
-                      <span className="text-[10px] text-slate-500 mt-1 block font-medium">
-                        Official recommended trial hubs for {formData.state}
-                      </span>
-                    )}
-                  </div>
+                {/* Trial State */}
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Trial State *
+                  </label>
+                  <select
+                    required
+                    value={formData.state}
+                    onChange={(e) => handleStateChange(e.target.value)}
+                    className={`w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3E8E] bg-white font-medium ${
+                      formData.state ? 'text-slate-900' : 'text-slate-500'
+                    }`}
+                  >
+                    <option value="" disabled>-- Select Trial State --</option>
+                    {CCL_TRIAL_STATES.map((st) => (
+                      <option key={st} value={st}>{st}</option>
+                    ))}
+                  </select>
                 </div>
 
                 {/* Referral Code */}
@@ -920,8 +877,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   <span className="font-bold text-slate-900">{getAgeCategoryLabel(formData.age)}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 uppercase font-bold text-[10px] block">State &amp; Trial Hub</span>
-                  <span className="font-bold text-slate-900">{formData.city}, {formData.state}</span>
+                  <span className="text-slate-400 uppercase font-bold text-[10px] block">Trial State</span>
+                  <span className="font-bold text-slate-900">{formData.state}</span>
                 </div>
                 <div>
                   <span className="text-slate-400 uppercase font-bold text-[10px] block">Payable Fee (GST included)</span>
@@ -1135,7 +1092,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     <span className="font-bold text-red-700">{completedRecord.ballType} Ball Trial</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase font-bold">Trial Location</span>
+                    <span className="text-slate-400 block text-[10px] uppercase font-bold">Trial State</span>
                     <span className="font-bold text-slate-900">{completedRecord.trialLocation}</span>
                   </div>
                   <div>

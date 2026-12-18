@@ -8,7 +8,6 @@ export interface CandidateRegistrationEmail {
   registrationNumber: string;
   ballType: string;
   speciality: string;
-  city: string;
   state: string;
   reportingTime?: string;
   paymentId?: string;
@@ -83,7 +82,6 @@ export const sendCandidateDetailsToCompany = (details: {
   speciality: string;
   ballType: string;
   state: string;
-  city: string;
   tempId: string;
   feeAmount?: number;
 }) => {
@@ -105,7 +103,7 @@ Email Address       : ${details.email}
 Age                 : ${details.age} (${Number(details.age) < 16 ? 'Under-16' : 'Open/Senior'})
 Ball Category       : ${details.ballType} Ball Trial
 Playing Speciality  : ${details.speciality}
-Trial Location      : ${details.city}, ${details.state}
+Trial Location      : ${details.state}
 Registration Fee    : ₹${fee} (PENDING)
 Payment Status      : PAYMENT PENDING (Checkout Initiated / Cancelled)
 Timestamp           : ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST
@@ -129,7 +127,7 @@ Champion Cricket League Payment Automation Engine
     candidateAge: details.age,
     ballType: details.ballType,
     speciality: details.speciality,
-    trialLocation: `${details.city}, ${details.state}`,
+    trialLocation: details.state,
     registrationNumber: details.tempId,
     paymentStatus: 'pending',
     amount: fee,
@@ -193,7 +191,6 @@ export interface PendingPaymentPayload {
   sp: string;  // speciality
   bt: string;  // ballType
   st: string;  // state
-  ct: string;  // city
 }
 
 export const encodePaymentResumeToken = (payload: PendingPaymentPayload): string => {
@@ -230,7 +227,6 @@ export const buildDirectPaymentUrl = (data: {
   speciality: string;
   ballType: string;
   state: string;
-  city: string;
 }): string => {
   const origin =
     typeof window !== 'undefined' && window.location?.origin
@@ -245,8 +241,7 @@ export const buildDirectPaymentUrl = (data: {
     a: data.age,
     sp: data.speciality,
     bt: data.ballType,
-    st: data.state,
-    ct: data.city
+    st: data.state
   });
 
   return `${origin}/?pay=${encodeURIComponent(data.tempId)}&p=${encodeURIComponent(token)}`;
@@ -264,7 +259,6 @@ export const sendRegistrationPendingEmail = (data: {
   speciality: string;
   ballType: string;
   state: string;
-  city: string;
   tempId: string;
   feeAmount?: number;
 }): CandidateRegistrationEmail => {
@@ -447,7 +441,6 @@ Khel Bharat | Play. Perform. Get Recognized.
     registrationNumber: data.tempId,
     ballType: data.ballType,
     speciality: data.speciality,
-    city: data.city,
     state: data.state,
     amount: fee,
     sentAt: new Date().toISOString(),
@@ -489,7 +482,6 @@ export const sendCandidateRegistrationDetailsEmail = (data: {
   speciality: string;
   ballType: string;
   state: string;
-  city: string;
   tempId: string;
   feeAmount?: number;
 }): CandidateRegistrationEmail => {
@@ -519,7 +511,7 @@ Mobile Number       : ${data.phone}
 Email Address       : ${data.email}
 Ball Category       : ${data.ballType} Ball Trial
 Playing Speciality  : ${data.speciality}
-Trial Location      : ${data.city}, ${data.state}
+Trial Location      : ${data.state}
 Registration Fee    : ₹${fee} (All-Inclusive)
 Registration Status : Registered
 ==================================================
@@ -573,7 +565,7 @@ Helpline: 01169311383, 01169310488 (Monday to Saturday | 10:00 AM – 7:00 PM) |
                       <tr><td style="color: #64748b; font-weight: 600;">Age & Category:</td><td style="color: #0f172a; font-weight: 700;">${data.age} Years (${Number(data.age) < 16 ? 'Under-16 Category' : 'Open / Senior Category'})</td></tr>
                       <tr><td style="color: #64748b; font-weight: 600;">Ball Preference:</td><td style="color: #dc2626; font-weight: 700;">${data.ballType} Ball Trial</td></tr>
                       <tr><td style="color: #64748b; font-weight: 600;">Speciality:</td><td style="color: #0f172a; font-weight: 700;">${data.speciality}</td></tr>
-                      <tr><td style="color: #64748b; font-weight: 600;">Trial Center:</td><td style="color: #0f172a; font-weight: 700;">${data.city}, ${data.state}</td></tr>
+                      <tr><td style="color: #64748b; font-weight: 600;">Trial State:</td><td style="color: #0f172a; font-weight: 700;">${data.state}</td></tr>
                       <tr><td style="color: #64748b; font-weight: 600;">Status:</td><td><span style="background-color: #dcfce7; color: #15803d; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Registered</span></td></tr>
                     </table>
                   </td>
@@ -598,7 +590,6 @@ Helpline: 01169311383, 01169310488 (Monday to Saturday | 10:00 AM – 7:00 PM) |
     registrationNumber: data.tempId,
     ballType: data.ballType,
     speciality: data.speciality,
-    city: data.city,
     state: data.state,
     amount: fee,
     sentAt: new Date().toISOString(),
@@ -637,7 +628,6 @@ export const sendEmailToCandidate = (data: {
   registrationNumber: string;
   ballType: string;
   speciality: string;
-  city: string;
   state: string;
   paymentId: string;
   orderId?: string;
@@ -661,7 +651,6 @@ Registration Number: ${data.registrationNumber}
 Specialty: ${specialtyDisplay}
 Category: ${ageCategory}
 State: ${data.state}
-Trial City / Hub: ${data.city}
 Reporting Time Slot: ${data.reportingTime}
 Payment Status: Paid (Confirmed)
 Payment ID: ${data.paymentId}
@@ -762,10 +751,10 @@ Khel Bharat | Play. Perform. Get Recognized.
                 </tr>
                 <tr>
                   <td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; color: #64748b; font-size: 13px; font-weight: 600;">
-                    State &amp; Trial Hub:
+                    Trial State:
                   </td>
                   <td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; color: #0f172a; font-size: 13px; font-weight: 700;">
-                    ${data.city}, ${data.state}
+                    ${data.state}
                   </td>
                 </tr>
                 <tr>
@@ -847,7 +836,6 @@ Khel Bharat | Play. Perform. Get Recognized.
     registrationNumber: data.registrationNumber,
     ballType: data.ballType,
     speciality: data.speciality,
-    city: data.city,
     state: data.state,
     reportingTime: data.reportingTime,
     paymentId: data.paymentId,

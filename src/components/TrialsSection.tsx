@@ -4,7 +4,7 @@ import { TRIAL_VENUES } from '../data/cclData';
 import { BallType } from '../types';
 
 interface TrialsSectionProps {
-  onRegisterVenue: (ballType: BallType, state: string, city: string) => void;
+  onRegisterVenue: (ballType: BallType, state: string) => void;
 }
 
 export const TrialsSection: React.FC<TrialsSectionProps> = ({ onRegisterVenue }) => {
@@ -18,6 +18,7 @@ export const TrialsSection: React.FC<TrialsSectionProps> = ({ onRegisterVenue })
     const matchesSearch = 
       venue.address.toLowerCase().includes(searchTerm.toLowerCase()) ||
       venue.venueName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      venue.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
       venue.state.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesState && matchesSearch;
   });
@@ -74,7 +75,7 @@ export const TrialsSection: React.FC<TrialsSectionProps> = ({ onRegisterVenue })
               <div className="space-y-4">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                    Ground
+                    Ground • {venue.city}, {venue.state}
                   </span>
                   <h3 className="text-lg sm:text-xl font-black text-slate-900 leading-snug">
                     {venue.venueName}
@@ -90,7 +91,7 @@ export const TrialsSection: React.FC<TrialsSectionProps> = ({ onRegisterVenue })
                 <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 pt-1">
                   <MapPin className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-bold text-slate-900">Location: </span>
+                    <span className="font-bold text-slate-900">Location ({venue.city}): </span>
                     <span className="leading-relaxed text-slate-600">{venue.address}</span>
                   </div>
                 </div>
@@ -99,13 +100,13 @@ export const TrialsSection: React.FC<TrialsSectionProps> = ({ onRegisterVenue })
               {/* Action buttons */}
               <div className="grid grid-cols-2 gap-2.5 pt-5 mt-5 border-t border-slate-100">
                 <button
-                  onClick={() => onRegisterVenue('Leather', venue.state, venue.city)}
+                  onClick={() => onRegisterVenue('Leather', venue.state)}
                   className="w-full py-2.5 bg-[#1B3E8E] hover:bg-[#142e6b] text-white text-xs font-bold rounded-lg transition-colors text-center cursor-pointer"
                 >
                   Leather Ball
                 </button>
                 <button
-                  onClick={() => onRegisterVenue('Tennis', venue.state, venue.city)}
+                  onClick={() => onRegisterVenue('Tennis', venue.state)}
                   className="w-full py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-lg transition-colors text-center cursor-pointer"
                 >
                   Tennis Ball
@@ -124,7 +125,7 @@ export const TrialsSection: React.FC<TrialsSectionProps> = ({ onRegisterVenue })
             </span>
           </div>
           <button
-            onClick={() => onRegisterVenue('Leather', 'Other', 'Virtual Video Trial')}
+            onClick={() => onRegisterVenue('Leather', 'Other')}
             className="text-[#1B3E8E] font-bold hover:underline flex items-center gap-1 shrink-0"
           >
             <span>Register for Virtual Trial</span>

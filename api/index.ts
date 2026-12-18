@@ -24,7 +24,6 @@ interface StoredRegistration {
   speciality: string;
   ballType: string;
   state: string;
-  city: string;
   feeAmount: number;
   paymentStatus: 'pending' | 'completed';
   paymentId?: string;
@@ -286,7 +285,6 @@ const handleCreateRazorpayOrder = async (req: express.Request, res: express.Resp
       name,
       email,
       phone,
-      city,
       state,
     } = req.body || {};
 
@@ -307,7 +305,7 @@ const handleCreateRazorpayOrder = async (req: express.Request, res: express.Resp
       candidatePhone: String(phone || '').slice(0, 250),
       ballType: String(ballType || 'Leather').slice(0, 50),
       speciality: String(speciality || 'Batsman').slice(0, 50),
-      trialLocation: `${city || ''}${city && state ? ', ' : ''}${state || ''}`.slice(0, 250),
+      trialLocation: String(state || '').slice(0, 250),
     };
 
     const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
@@ -412,7 +410,7 @@ app.post('/api/verify-payment', (req, res) => {
  */
 app.post('/api/registrations/init', (req, res) => {
   try {
-    const { name, age, phone, email, speciality, ballType, state, city, feeAmount } = req.body || {};
+    const { name, age, phone, email, speciality, ballType, state, feeAmount } = req.body || {};
     const store = readStore();
     const nextSeq = store.lastSequence + 1;
     const registrationNumber = `CCL-26-${String(nextSeq).padStart(4, '0')}`;
@@ -426,7 +424,6 @@ app.post('/api/registrations/init', (req, res) => {
       speciality: String(speciality || 'Batsman'),
       ballType: String(ballType || 'Leather'),
       state: String(state || ''),
-      city: String(city || ''),
       feeAmount: Number(feeAmount) || 0,
       paymentStatus: 'pending',
       createdAt: new Date().toISOString(),
@@ -464,7 +461,7 @@ app.get('/api/registrations/:regId', (req, res) => {
  */
 app.post('/api/registrations/complete', (req, res) => {
   try {
-    const { registrationNumber, paymentId, orderId, feeAmount, name, age, phone, email, speciality, ballType, state, city } = req.body || {};
+    const { registrationNumber, paymentId, orderId, feeAmount, name, age, phone, email, speciality, ballType, state } = req.body || {};
     if (!registrationNumber) {
       return res.status(400).json({ success: false, error: 'Missing registrationNumber' });
     }
@@ -479,7 +476,6 @@ app.post('/api/registrations/complete', (req, res) => {
       speciality: String(speciality || existing?.speciality || 'Batsman'),
       ballType: String(ballType || existing?.ballType || 'Leather'),
       state: String(state || existing?.state || ''),
-      city: String(city || existing?.city || ''),
       feeAmount: Number(feeAmount || existing?.feeAmount || 0),
       paymentStatus: 'completed',
       paymentId: String(paymentId || ''),

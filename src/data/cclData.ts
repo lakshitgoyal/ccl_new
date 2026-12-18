@@ -40,41 +40,24 @@ export const INDIAN_STATES = [
 
 /**
  * Official 15 States where Champion Cricket League conducts State Trials
- * and the recommended practical trial hubs for each state.
  */
-export const CCL_TRIAL_HUBS_BY_STATE: Record<string, string[]> = {
-  'Gujarat': ['Ahmedabad/Vadodara', 'Surat', 'Rajkot'],
-  'Delhi NCR': ['Noida/Ghaziabad', 'Gurugram'],
-  'Rajasthan': ['Jodhpur', 'Jaipur', 'Kota', 'Udaipur'],
-  'Uttar Pradesh': ['Lucknow', 'Kanpur', 'Varanasi', 'Agra', 'Bareilly', 'Meerut/Ghaziabad'],
-  'Madhya Pradesh': ['Bhopal', 'Indore', 'Gwalior', 'Jabalpur'],
-  'Haryana': ['Rohtak', 'Hisar', 'Karnal/Panipat'],
-  'Punjab': ['Chandigarh/Mohali', 'Ludhiana', 'Jalandhar', 'Amritsar'],
-  'Jammu & Kashmir': ['Jammu', 'Srinagar'],
-  'Himachal Pradesh': ['Shimla', 'Mandi', 'Dharamshala'],
-  'Uttarakhand': ['Dehradun/Haridwar', 'Haldwani'],
-  'Jharkhand': ['Ranchi', 'Jamshedpur', 'Dhanbad'],
-  'Maharashtra': ['Mumbai', 'Nagpur'],
-  'Chhattisgarh': ['Raipur/Durg', 'Bilaspur'],
-  'Odisha': ['Bhubaneswar/Cuttack', 'Rourkela'],
-  'Bihar': ['Patna', 'Gaya', 'Muzaffarpur']
-};
-
-export const CCL_TRIAL_STATES = Object.keys(CCL_TRIAL_HUBS_BY_STATE);
-
-export const getCitiesForState = (stateName: string): string[] => {
-  if (!stateName) return [];
-  if (CCL_TRIAL_HUBS_BY_STATE[stateName]) {
-    return CCL_TRIAL_HUBS_BY_STATE[stateName];
-  }
-  if (stateName.toLowerCase() === 'delhi') {
-    return CCL_TRIAL_HUBS_BY_STATE['Delhi NCR'];
-  }
-  const match = Object.keys(CCL_TRIAL_HUBS_BY_STATE).find(
-    (k) => k.toLowerCase() === stateName.toLowerCase()
-  );
-  return match ? CCL_TRIAL_HUBS_BY_STATE[match] : [];
-};
+export const CCL_TRIAL_STATES: string[] = [
+  'Gujarat',
+  'Delhi NCR',
+  'Rajasthan',
+  'Uttar Pradesh',
+  'Madhya Pradesh',
+  'Haryana',
+  'Punjab',
+  'Jammu & Kashmir',
+  'Himachal Pradesh',
+  'Uttarakhand',
+  'Jharkhand',
+  'Maharashtra',
+  'Chhattisgarh',
+  'Odisha',
+  'Bihar'
+];
 
 export const FEE_STRUCTURE = {
   Leather: {

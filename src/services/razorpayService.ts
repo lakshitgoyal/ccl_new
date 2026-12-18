@@ -81,7 +81,6 @@ export interface LaunchRazorpayParams {
   phone: string;
   ballType: string;
   speciality: string;
-  city: string;
   state: string;
   onSuccess: (paymentId: string, orderId: string) => void;
   onDismiss?: () => void;
@@ -118,7 +117,6 @@ export const launchRazorpayCheckout = async (params: LaunchRazorpayParams): Prom
         name: params.name,
         email: params.email,
         phone: params.phone,
-        city: params.city,
         state: params.state
       })
     });
@@ -160,7 +158,7 @@ export const launchRazorpayCheckout = async (params: LaunchRazorpayParams): Prom
       candidateName: params.name,
       ballType: params.ballType,
       speciality: params.speciality,
-      trialLocation: `${params.city}, ${params.state}`,
+      trialLocation: params.state,
       companyRecipient: 'registration@khelbharatofficial.com'
     },
     theme: {

@@ -12,7 +12,6 @@ export interface RegistrationFormData {
   speciality: PlayerSpeciality | '';
   ballType: BallType;
   state: string;
-  city: string;
   referralCode?: string;
   agreedToTerms: boolean;
 }
