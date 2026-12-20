@@ -4,7 +4,7 @@ import { BallType } from '../types';
 
 interface HeroBannerProps {
   onRegisterClick: (ballType: BallType) => void;
-  onExploreTrials: () => void;
+  onExploreTrials?: () => void;
   onOpenArchitecture?: () => void;
 }
 
@@ -164,6 +164,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
               <span>Book Trial Slot</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover/cta:translate-x-0.5 transition-transform" />
             </button>
+            {/* Temporarily hidden — uncomment to restore Upcoming State Trials page link
             <button
               onClick={onExploreTrials}
               className="inline-flex items-center gap-1.5 bg-black/50 hover:bg-[#C04A18]/25 text-orange-200 hover:text-white font-bold text-xs px-3.5 py-2 rounded-xl border border-[#C04A18]/50 hover:border-[#C04A18] transition-all cursor-pointer"
@@ -171,6 +172,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
               <MapPin className="w-3.5 h-3.5 text-[#FFA07A]" />
               <span>View 16 State Venues</span>
             </button>
+            */}
           </div>
         </div>
       </div>

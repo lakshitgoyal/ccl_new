@@ -109,6 +109,7 @@ export const Footer: React.FC<FooterProps> = ({
                     <span>5-Step Selection Process</span>
                   </button>
                 </li>
+                {/* Temporarily hidden — uncomment to restore Upcoming State Trials page
                 <li>
                   <button 
                     onClick={() => onNavigate('trials')} 
@@ -118,6 +119,7 @@ export const Footer: React.FC<FooterProps> = ({
                     <span>Upcoming Trial Venues & Dates</span>
                   </button>
                 </li>
+                */}
                 <li>
                   <button 
                     onClick={() => onNavigate('state-league')} 
@@ -387,11 +389,13 @@ export const Footer: React.FC<FooterProps> = ({
                   5-Step Selection Process
                 </button>
               </li>
+              {/* Temporarily hidden — uncomment to restore Upcoming State Trials page
               <li>
                 <button onClick={() => onNavigate('trials')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Upcoming State Trials & Venues
                 </button>
               </li>
+              */}
               <li>
                 <button onClick={() => onNavigate('state-league')} className="hover:text-white transition-colors cursor-pointer text-left">
                   State League Format & Rules

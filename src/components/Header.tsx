@@ -31,7 +31,8 @@ export const Header: React.FC<HeaderProps> = ({
     { label: 'Home', view: 'home' },
     { label: 'About Us', view: 'about' },
     { label: 'Selection Process', view: 'selection-process' },
-    { label: 'Trial Venues', view: 'trials' },
+    // Temporarily hidden — uncomment to restore Upcoming State Trials page
+    // { label: 'Trial Venues', view: 'trials' },
     { label: 'State League', view: 'state-league' },
     { label: 'State Teams', view: 'teams' },
     { label: 'Gallery', view: 'gallery' },

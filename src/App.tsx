@@ -15,7 +15,8 @@ import { StatsCounter } from './components/StatsCounter';
 import { SportsTicker } from './components/SportsTicker';
 import { LeagueHighlights } from './components/LeagueHighlights';
 import { AboutSection } from './components/AboutSection';
-import { TrialsSection } from './components/TrialsSection';
+// Temporarily hidden — uncomment to restore Upcoming State Trials page
+// import { TrialsSection } from './components/TrialsSection';
 import { UpcomingTrialsFinder } from './components/UpcomingTrialsFinder';
 import { TeamsSection } from './components/TeamsSection';
 import { RegistrationModal, ResumeRegistrationData } from './components/RegistrationModal';
@@ -36,7 +37,8 @@ import { ReviewsPage } from './components/Pages/ReviewsPage';
 import {
   GALLERY_ITEMS,
   TESTIMONIALS,
-  TRIAL_VENUES,
+  // Temporarily hidden — uncomment to restore Upcoming State Trials Spotlight
+  // TRIAL_VENUES,
   STATE_TEAMS,
   UTTARAKHAND_TRIAL_IMAGES,
   MADHYA_PRADESH_TRIAL_IMAGES,
@@ -59,7 +61,7 @@ export default function App() {
   const [currentView, setCurrentView] = useState<ActiveView>(() => {
     try {
       const validViews: ActiveView[] = [
-        'home', 'about', 'selection-process', 'trials', 'state-league', 
+        'home', 'about', 'selection-process', /* 'trials', */ 'state-league', 
         'teams', 'gallery', 'videos', 'reviews', 'contact', 'physiccare', 
         'mandatory-docs', 'registration-policy', 'privacy-policy', 
         'refund-policy', 'terms-conditions'
@@ -150,7 +152,7 @@ export default function App() {
         return;
       }
       const validViews: ActiveView[] = [
-        'home', 'about', 'selection-process', 'trials', 'state-league', 
+        'home', 'about', 'selection-process', /* 'trials', */ 'state-league', 
         'teams', 'gallery', 'videos', 'reviews', 'contact', 'physiccare', 
         'mandatory-docs', 'registration-policy', 'privacy-policy', 
         'refund-policy', 'terms-conditions'
@@ -231,7 +233,8 @@ export default function App() {
             {/* Hero Slider Banner */}
             <HeroBanner
               onRegisterClick={handleOpenRegister}
-              onExploreTrials={() => handleNavigate('trials')}
+              // Temporarily hidden — uncomment to restore Upcoming State Trials page link
+              // onExploreTrials={() => handleNavigate('trials')}
             />
 
             {/* Quick Metrics Bar */}
@@ -252,7 +255,7 @@ export default function App() {
             {/* Upcoming Trials Section (CONCEPT: SELECT YOUR STATE -> STATE TRIAL REGISTRATION) */}
             <UpcomingTrialsFinder onRegister={handleOpenRegister} />
 
-            {/* Homepage Streamlined Upcoming Trials Spotlight */}
+            {/* Temporarily hidden — uncomment to restore Upcoming State Trials Spotlight on Home page
             <section className="py-16 bg-slate-100 border-b border-slate-200">
               <div className="max-w-7xl mx-auto px-4 sm:px-8">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -278,14 +281,12 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Featured Trial Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                   {TRIAL_VENUES.map((venue) => (
                     <div
                       key={venue.id}
                       className="group bg-white rounded-2xl p-5 border border-slate-200 hover:border-amber-400 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
                     >
-                      {/* Top colored accent line */}
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1B3E8E] via-amber-400 to-red-500"></div>
 
                       <div className="space-y-3 pt-1">
@@ -323,6 +324,7 @@ export default function App() {
                 </div>
               </div>
             </section>
+            */}
 
             {/* Homepage Streamlined State Tournament Section */}
             <section className="py-16 bg-slate-100 border-b border-slate-200">
@@ -546,7 +548,7 @@ export default function App() {
           <StateLeaguePage onRegister={handleOpenRegister} />
         )}
 
-        {/* Dedicated Trials View */}
+        {/* Dedicated Trials View — Temporarily hidden; uncomment to restore Upcoming State Trials page
         {currentView === 'trials' && (
           <div className="py-8 bg-slate-100 min-h-[80vh]">
             <div className="max-w-7xl mx-auto px-4 sm:px-8 mb-2">
@@ -561,6 +563,7 @@ export default function App() {
             <TrialsSection onRegisterVenue={handleOpenRegister} />
           </div>
         )}
+        */}
 
         {/* Dedicated Teams View */}
         {currentView === 'teams' && (
