@@ -8,6 +8,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { ActiveView, BallType } from '../types';
+import { FestiveGarland, FestiveLogoHat } from './FestiveSeason';
 
 interface HeaderProps {
   currentView: ActiveView;
@@ -95,7 +96,8 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={() => handleNav('home')} 
           className="flex items-center gap-2.5 text-left focus:outline-none group cursor-pointer shrink-0"
         >
-          <div className="p-0.5 bg-white/10 rounded-lg border border-neutral-700 group-hover:border-amber-400 transition-all">
+          <div className="relative p-0.5 bg-white/10 rounded-lg border border-amber-400/50 group-hover:border-amber-300 transition-all">
+            <FestiveLogoHat />
             <img 
               src="/assets/images/logo.jpg" 
               alt="Champion Cricket League Logo" 
@@ -244,6 +246,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
       )}
+      <FestiveGarland />
     </header>
   );
 };

@@ -26,6 +26,7 @@ import { GalleryModal } from './components/GalleryModal';
 import { StateTrialsGallerySection } from './components/StateTrialsGallerySection';
 import { CompanyDashboardModal } from './components/CompanyDashboardModal';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { FestiveSnowfall, FestiveGreetingBanner, FestiveTopBanner } from './components/FestiveSeason';
 import { AboutPage } from './components/Pages/AboutPage';
 import { SelectionProcessPage } from './components/Pages/SelectionProcessPage';
 import { StateLeaguePage } from './components/Pages/StateLeaguePage';
@@ -93,6 +94,7 @@ export default function App() {
   const [selectedGalleryIndex, setSelectedGalleryIndex] = useState(0);
   const [companyModalOpen, setCompanyModalOpen] = useState(false);
   const [resumeRegistration, setResumeRegistration] = useState<ResumeRegistrationData | null>(null);
+  const [snowEnabled, setSnowEnabled] = useState(true);
 
   // Sync state with URL hash, sessionStorage, and email payment resume params
   useEffect(() => {
@@ -226,6 +228,13 @@ export default function App() {
       {/* Dynamic Flash News Sports Ticker directly under Header */}
       <SportsTicker onRegister={handleOpenRegister} />
 
+      {/* Festive Christmas & New Year 2027 Announcement Ribbon (Non-sticky) */}
+      <FestiveTopBanner
+        onRegister={() => handleOpenRegister('Leather')}
+        snowEnabled={snowEnabled}
+        onToggleSnow={() => setSnowEnabled((prev) => !prev)}
+      />
+
       {/* Main Content Router */}
       <main className="flex-1">
         {currentView === 'home' && (
@@ -235,6 +244,13 @@ export default function App() {
               onRegisterClick={handleOpenRegister}
               // Temporarily hidden — uncomment to restore Upcoming State Trials page link
               // onExploreTrials={() => handleNavigate('trials')}
+            />
+
+            {/* Christmas & New Year 2027 Festive Greeting Section */}
+            <FestiveGreetingBanner
+              onRegister={() => handleOpenRegister('Leather')}
+              snowEnabled={snowEnabled}
+              onToggleSnow={() => setSnowEnabled((prev) => !prev)}
             />
 
             {/* Quick Metrics Bar */}
@@ -707,6 +723,9 @@ export default function App() {
 
       {/* Persistent Floating WhatsApp Icon while scrolling */}
       <FloatingWhatsApp />
+
+      {/* Festive Snowfall Overlay */}
+      <FestiveSnowfall enabled={snowEnabled} />
 
       {/* Modals */}
       <RegistrationModal

@@ -420,8 +420,18 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
+        {/* Festive Season Greeting */}
+        <div className="mt-10 px-5 py-4 rounded-2xl bg-gradient-to-r from-[#072a20] via-[#4c1118] to-[#072a20] border border-amber-400/45 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+          <span className="font-black text-amber-300 tracking-wide">
+            Merry Christmas · Happy New Year <span className="tabular-nums">2027</span>
+          </span>
+          <span className="text-slate-100 text-center sm:text-right font-medium">
+            Wishing every cricketer and family a joyful holiday season and a strong year on the pitch.
+          </span>
+        </div>
+
         {/* Bottom Bar without duplicate registration buttons */}
-        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-5 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
             © {new Date().getFullYear()} Champion Cricket League (CCL). All rights reserved. Registered under Khel Bharat Sports Promotion.
           </div>
