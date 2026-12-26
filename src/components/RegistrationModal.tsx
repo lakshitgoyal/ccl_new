@@ -408,8 +408,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     }
 
     const ageNum = Number(formData.age);
-    if (isNaN(ageNum) || ageNum < 10 || ageNum > 35) {
-      alert('Age must be between 10 and 35 years (both inclusive) to register for CCL trials.');
+    if (isNaN(ageNum) || ageNum < 8 || ageNum > 35) {
+      alert('Age must be between 8 and 35 years (both inclusive) to register for CCL trials.');
       return;
     }
 
@@ -563,7 +563,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                      Age (10 to 35 Years) * {formData.age && (
+                      Age (8 to 35 Years) * {formData.age && (
                         <span className="ml-1 text-[#1B3E8E] font-extrabold">
                           ({Number(formData.age) < 16 ? 'Under-16 Category' : 'Open / Senior Category (16-35)'})
                         </span>
@@ -572,7 +572,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     <input
                       type="number"
                       required
-                      min="10"
+                      min="8"
                       max="35"
                       autoComplete="off"
                       placeholder="e.g. 15"

@@ -656,7 +656,7 @@ Payment Status: Paid (Confirmed)
 Payment ID: ${data.paymentId}
 
 MANDATORY REPORTING GUIDELINES:
-1. Carry your original Date of Birth proof (Aadhaar Card / School Leaving Certificate). Age eligibility: 10 to 35 years.
+1. Carry your original Date of Birth proof (Aadhaar Card / School Leaving Certificate). Age eligibility: 8 to 35 years.
 2. Report in cricket whites or appropriate sports attire 30 minutes prior to your reporting slot.
 3. Bring your personal cricket equipment (Bat, batting pads, gloves, or wicketkeeping gear).
 
@@ -791,7 +791,7 @@ Khel Bharat | Play. Perform. Get Recognized.
                   Mandatory Trial Reporting Checklist
                 </h4>
                 <ol style="margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.6; color: #78350f;">
-                  <li>Carry original Date of Birth proof (Aadhaar Card or School Leaving Certificate). Age limit: 10 to 35 years.</li>
+                  <li>Carry original Date of Birth proof (Aadhaar Card or School Leaving Certificate). Age limit: 8 to 35 years.</li>
                   <li>Report in cricket whites or sports attire 30 minutes prior to your reporting slot.</li>
                   <li>Bring your personal cricket kit (bat, pads, gloves, or wicketkeeping gear).</li>
                 </ol>
